@@ -1,0 +1,13 @@
+from flask import Flask
+from flask_cors import CORS
+
+app = Flask(_name_)
+CORS(app)  # allow cross-origin requests in development
+
+@app.route("/hello")
+def hello():
+    return "Hello from Windows Backend guys are you listening to the backend response!"
+
+if _name_ == "_main_":
+    # Bind to all interfaces so a VM can reach it via 10.0.2.2
+    app.run(host="0.0.0.0", port=5001, debug=True)

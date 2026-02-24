@@ -1,0 +1,68 @@
+You are building **KlinicalsC** — a responsive web console for doctors and hospitals, designed in Swiss minimalism (orange/gray palette). Create a functional MVP with dashboards, patient search, authorization workflow, and record access.
+
+## Brand & Theme
+- App name: **KlinicalsC**  • Tagline: **Care powered by records**
+- Swiss web design: clean typography, grid-based, light backgrounds with orange/gray accents.
+
+## Navigation
+Login → Doctor Dashboard → Patient Search → Patient Card → Authorization Prompt → Patient Record
+
+## Screens
+
+### 1) Login
+- Fields: Email / Mobile, Password.
+- Optional future: OTP.
+- Clinic/hospital logo on top.
+
+### 2) Doctor Dashboard
+- Cards: **Upcoming Appointments (placeholder)**, **Recent Patients**, **Reports Awaiting Review**, **Messages (placeholder)**.
+- Filters by date and department.
+
+### 3) Patient Search
+- Search by: **Name, Mobile, Unique ID, National ID/EID**.
+- Result list with patient card (Name, DOB, Gender, Unique ID, last visit date).
+- Action: **Request Access** (instead of directly opening record).
+
+### 4) Authorization Prompt (core new flow)
+- When doctor clicks **Request Access**, a modal opens:
+  - Show patient details (Name, Unique ID, Age, Gender).
+  - Message: *“To view this patient’s records, you must request authorization.”*
+  - Buttons: **Send Request** | **Cancel**.
+- On **Send Request**:
+  - **Option A – Push Notification:** Patient’s Klinicals mobile app receives notification:  
+    *“Dr. [Name], [Specialty] at [Hospital], is requesting access to your records.”*  
+    Patient can **Accept** or **Deny**.  
+    Status updates in doctor console (“Pending patient response”).  
+  - **Option B – OTP Flow:** If patient chooses OTP, a 6-digit OTP is sent to patient’s registered mobile. Doctor enters OTP in modal to unlock records.
+
+### 5) Patient Authorization (on Klinicals mobile app)
+- Patient receives notification → tap opens “Doctor Access Request” screen:
+  - Show doctor name, specialty, hospital, reason for access (if provided).
+  - Options: **Allow** | **Deny**.
+  - If **Allow**, patient can choose: *“Allow once”* or *“Allow for next X days”*.
+  - If **Deny**, doctor sees “Access Denied”.
+
+### 6) Patient Record (only after authorization success)
+- Tabs: **Profile**, **Visits**, **Reports**, **Medications**.
+- Profile: demographics, insurance(optional), unique ID, family members.
+- Visits: chronological list, expandable to details.
+- Reports: filter by type/date/provider, actions: **View, Download, Tag**.
+- Medications: current + past prescriptions.
+
+### 7) Reports Upload (Phase-1 doctor side)
+- Upload PDF/image, crop/resize, tag by type/keywords.
+- Link to patient record.
+
+## Sample Data
+- Preload 3 doctors, 10 patients (with unique IDs).
+- Show at least 2 access request flows:  
+  - One accepted (records unlocked).  
+  - One denied (records locked).  
+- Simulate OTP request with “123456” as demo code.
+
+## Out-of-scope (placeholders)
+- Appointment scheduling integrations.
+- Billing or Payments.
+- Messaging (stub card).
+
+Build all screens with working navigation, mock notifications/OTP, and demo data so the authorization workflow is clear in MVP.

@@ -1,0 +1,106 @@
+You are building **Klinicals** (patient app) — a Swiss-design, mobile-first health records MVP with an orange/gray theme. Create a fully navigable app (all screens + routing + sample data) suitable for a demo.
+
+## Brand & Theme
+- App name: **Klinicals**  • Tagline: **My health. My record.**
+- Swiss minimalism: clean grid, generous whitespace, clear hierarchy, SF Pro / Inter equivalent, rounded-2xl cards, soft shadows.
+- Color palette: primary **orange**, neutrals **gray/charcoal**, semantic greens/ambers for status.
+- Bottom tab bar: **Dashboard, Doctors, Reports, Settings**. Floating “+” for **Add Visit**.
+
+## Global UX
+- Mobile number + OTP as primary auth; collect email as mandatory for recovery. Provide Forgot Password that sends OTP to both phone & email.
+- Show **Unique ID** on Dashboard & Profile.
+- Family profiles: horizontally scrollable cards; one “Admin” can add/manage family members.
+- Home includes a persistent **ad frame/placement** supporting rich image; provide a placeholder.
+- All lists support search; key lists also support sort/filter (by date/doctor/type).
+
+## Navigation Map
+Onboarding → Sign-Up → OTP → Set Password → Login → Dashboard
+Dashboard quick actions: **Add Visit**, **Past Visits**, **Fitness (placeholder)**, **Book a Test (placeholder)**
+Dashboard tiles → Vitals Detail (Weight/BMI charts with Day/Month/Year; Set/Edit Goal)
+Doctors → Doctor Details → (for discovery only, not record access)
+Past Visits → Visit Detail → tabs: Reports | Medication
+Reports → Upload (with crop/resize for images), Tagging, Rename, Delete
+**New:** Notifications → Doctor Access Request → Accept / Deny → Confirmation
+
+## Screens & Requirements
+
+### 1) Onboarding
+- 3 slides: “Store and share your medical records securely”, “Track vitals over time”, “Find doctors & book via call or partner apps”. CTA: **Get Started** → Sign-Up.
+
+### 2) Auth
+- **Sign-Up:** fields: country code picker + mobile number, email (mandatory), password; alt flow: sign up with just mobile → set email on first login.
+- **OTP Verify:** 6-digit, resend countdown, auto-advance inputs. Success → Set Password.
+- **Set Password:** password + confirm; show assigned **Unique ID** on success.
+- **Login:** mobile+password; checkbox “Remember me”; link: **Forgot Password**.
+- **Forgot Password:** enter mobile or email → send OTP to both → verify → set new password.
+
+### 3) Dashboard (tab: Dashboard)
+- Header: Active **family profile card** scroller (name, age, gender, UniqueID). Actions in each card: **Add Visit**, **Past Visits**, **Fitness**, **Book a Test**.
+- **Vitals tiles** (scrollable): BP, Pulse, Heart Rate, Height, Weight, Blood Sugar, BMI. Tap → Vitals Detail.
+- **Ad frame**: full-width card with image and caption; tap → demo link.
+
+### 4) Vitals Detail
+- For **Weight**/**BMI**: chart with **Day/Month/Year** toggle; current, last month, goal indicators.
+- “Set Goal” button (stores per-metric goal).
+- Add sample data for multiple months.
+
+### 5) Doctors (tab: Doctors, discovery only)
+- Search + filter (specialty, distance).
+- Doctor cards show: name, specialty, hospital/clinic, distance, actions: **Call** or **Open Booking Site** (deep link).  
+- Record access is always gated by authorization (see Notifications flow).
+
+### 6) Add Visit
+- Form: Member, Doctor, Department, Hospital/Clinic, Visit Date, Country, City.
+- Auto-save on Next; confirm on Back.
+- After save → Visit Detail.
+
+### 7) Past Visits
+- List of all visits for selected member; sort by date/doctor.
+- Each visit card shows: date, doctor, specialty, hospital, chips for **Reports**/**Medications** counts. Tap → Visit Detail.
+
+### 8) Visit Detail
+- Tabs: **Reports** | **Medication**; show doctor & hospital, date, member name & UniqueID.
+- Reports tab: list of report cards with type, provider, date, actions **View / Download / Share**.
+- Medication tab: items with name, instructions, file if attached.
+
+### 9) Reports (tab: Reports)
+- Repository with search & filters (type, date range, provider).
+- **Upload** flow supports: pick PDF/image, crop/resize, add **Tags**, provider/lab name, date, rename. Confirmation on delete.
+
+### 10) Settings (tab: Settings → My Account)
+- **My Account:** Unique ID (read-only), Name, DOB, Gender, **National ID/EID**, **Insurance (optional)**, Phone, Email. Save.
+- Privacy, Change Password, Upgrade Plan (Phase-2 placeholder).
+
+### 11) Notifications (new)
+- Notifications tab or bell icon.
+- Lists all system notifications (doctor access requests, new reports, reminders).
+- Access Request cards show:  
+  - **Doctor Name**, Specialty, Hospital/Clinic.  
+  - Text: *“Dr. [Name] at [Hospital] is requesting access to your records.”*  
+  - Buttons: **Allow** | **Deny**.  
+
+### 12) Doctor Access Request Flow (new core flow)
+- When notification tapped → Access Request screen.  
+  - Show doctor photo placeholder, name, specialty, hospital, reason (if provided).  
+  - Options: **Allow once**, **Allow for X days**, or **Deny**.  
+  - If **Allow once / Allow for X days**, patient confirms → Doctor unlocks records.  
+  - Alternative OTP flow: System sends OTP SMS to patient. Patient shares OTP verbally with doctor, who enters it in KlinicalsC.  
+
+- If Denied → notification closes, doctor sees “Access Denied”.
+
+## Sample Data
+- 1 Admin user + 2 family members.
+- Populate vitals for 6 months (Weight/BMI).
+- 3 visits with reports and medications.
+- 5 doctors discoverable.
+- At least 1 pending Doctor Access Request notification to demo the workflow.
+
+## Tech & Behavior Notes
+- Use mock service to simulate push notifications (doctor request → trigger patient notification card).
+- Ensure accept/deny updates doctor side.
+- Provide demo OTP code (e.g., 123456).
+- Add confirmation dialogs (e.g., Deny → “Are you sure?”).
+
+## Out-of-scope (placeholders)
+- Integrated HIS scheduling (future).
+- Payments/Plans (future).
